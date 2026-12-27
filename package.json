@@ -1,0 +1,13 @@
+{
+  "name": "eth-covid19-tracker",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "tailwindcss -i src/style.css -o style.css --minify",
+    "watch": "tailwindcss -i src/style.css -o style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

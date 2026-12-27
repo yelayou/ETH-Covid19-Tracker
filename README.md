@@ -8,13 +8,20 @@ I built this in May 2020 as a daily case tracker. Its data source stopped updati
 
 ## Run it locally
 
-It is plain HTML, CSS and JavaScript, with no build step or dependencies:
+The page is plain HTML and JavaScript, styled with [Tailwind CSS](https://tailwindcss.com). The generated `style.css` is committed, so you can view the page without building anything:
 
 ```sh
 python3 -m http.server
 ```
 
 Then open http://localhost:8000.
+
+To change the styling, edit the classes in `index.html` or `chart.js`, or the theme in `src/style.css`, then rebuild and commit `style.css`:
+
+```sh
+npm install
+npm run build
+```
 
 ## Data
 
@@ -27,6 +34,6 @@ The original source is the [COVID-19 Data Repository by the Center for Systems S
 
 ## Credits and license
 
-The visual design is adapted from the Evelyn template by Pasquale Vitiello, whose package file lists it as GPLv3. The code in this repository is released under the [GNU GPL v3](LICENSE).
+Versions before the December 2026 redesign used or adapted the Evelyn template by Pasquale Vitiello, whose package file lists it as GPLv3. The code in this repository is released under the [GNU GPL v3](LICENSE).
 
 This is an independent project, not affiliated with the Ministry of Health.
