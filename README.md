@@ -1,16 +1,32 @@
-# Ethiopia COVID-19 Case Tracker
+# COVID-19 in Ethiopia, 2020–2023
 
-Stay informed with the latest Coronavirus (COVID-19) case statistics for Ethiopia. This web application provides an up-to-date overview of confirmed cases, recoveries, and fatalities, offering reliable information sourced directly from the public JSON API at pomber/covid19.
+A historical record of reported COVID-19 cases and deaths in Ethiopia.
 
-https://yelayou.github.io/ethcovid19/
+**[View the page](https://yelayou.github.io/ETH-Covid19-Tracker/)**
 
-ethcovid19.github.io 
+I built this in May 2020 as a daily case tracker. Its data source stopped updating in March 2023, so the page now presents the full record instead of live numbers.
 
-Features:
-## Daily Updates: Automatically refreshed data to ensure accuracy and timeliness.
+## Run it locally
 
-User-Friendly Interface: Simplified design for quick access to key statistics.
+It is plain HTML, CSS and JavaScript, with no build step or dependencies:
 
-Accessible Anywhere: Hosted at ethcovid19.github.io, available for users worldwide.
+```sh
+python3 -m http.server
+```
 
-Visit the tracker to stay informed and contribute to a safer, healthier community.
+Then open http://localhost:8000.
+
+## Data
+
+`data/ethiopia.json` holds one row of running totals per day, from January 22, 2020 to March 9, 2023. It is the Ethiopia portion of [pomber/covid19](https://github.com/pomber/covid19), with dates rewritten as `YYYY-MM-DD`.
+
+The original source is the [COVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at Johns Hopkins University](https://github.com/CSSEGISandData/COVID-19), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- `recovered` is 0 from August 5, 2021 because the source stopped reporting recoveries. It does not mean nobody recovered.
+- The figures cover reported cases only, so the true number of infections is higher.
+
+## Credits and license
+
+The visual design is adapted from the Evelyn template by Pasquale Vitiello, whose package file lists it as GPLv3. The code in this repository is released under the [GNU GPL v3](LICENSE).
+
+This is an independent project, not affiliated with the Ministry of Health.

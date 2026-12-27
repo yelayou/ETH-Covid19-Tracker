@@ -1,0 +1,115 @@
+/* Visual design adapted from the Evelyn template by Pasquale Vitiello (GPLv3). */
+:root {
+	--ink: #202b36;
+	--text: #5b6f82;
+	--line: #e3e7eb;
+	--series: #2f7fae;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: #f6f8fa;
+	color: var(--text);
+	font: 18px/1.5 "Lato", sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:hover { text-decoration: none; }
+h1, h2 {
+	margin: 0;
+	color: var(--ink);
+	font-family: "PT Serif", serif;
+	line-height: 1.25;
+}
+.page {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	max-width: 1440px;
+	margin: 0 auto;
+	overflow: hidden;
+	background: #fff;
+	box-shadow: 0 16px 48px var(--line);
+}
+.container {
+	position: relative;
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+main { flex: 1; }
+
+.site-header { padding: 24px 0 48px; color: #fff; text-align: center; }
+.site-header::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 460px;
+	background: linear-gradient(57deg, #2b6a90 0%, #2f8583 80%);
+	transform: skewY(-12deg);
+	transform-origin: 0;
+}
+.site-header nav { display: flex; justify-content: flex-end; gap: 32px; margin-bottom: 40px; }
+.site-header nav a { font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+.site-header h1 { color: #fff; font-size: clamp(32px, 6vw, 46px); }
+.period { margin: 12px 0 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0 0 24px; }
+.tile, .card { background: #fff; border-radius: 15px; box-shadow: 0 16px 48px rgba(32, 43, 54, .12); }
+.tile { padding: 28px 16px; text-align: center; }
+.tile dt { color: var(--ink); font-weight: 700; }
+.tile dd { margin: 4px 0 0; color: var(--ink); font-size: 32px; font-weight: 700; line-height: 1.25; }
+.tile .note { color: var(--text); font-size: 14px; font-weight: 400; }
+
+.card { padding: 32px; }
+.card h2 { font-size: 28px; }
+.subtitle { margin: 4px 0 20px; }
+#chart { position: relative; min-height: 340px; }
+#chart svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+#chart svg:focus-visible { outline: 2px solid var(--series); outline-offset: 6px; border-radius: 4px; }
+#chart text { fill: var(--text); font-size: 13px; }
+#chart .peak { fill: var(--ink); font-weight: 700; }
+.grid { stroke: var(--line); }
+.area { fill: var(--series); opacity: .1; }
+.line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dot { fill: var(--series); stroke: #fff; stroke-width: 2; }
+.crosshair { stroke: var(--text); }
+.tooltip {
+	position: absolute;
+	top: 0;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(32, 43, 54, .2);
+	font-size: 14px;
+	line-height: 1.4;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.tooltip strong { display: block; color: var(--ink); font-size: 16px; }
+.tooltip span { display: block; }
+
+details { margin-top: 20px; }
+summary { cursor: pointer; }
+.table-wrap { max-height: 360px; margin-top: 12px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: right; }
+th { color: var(--ink); }
+thead th { position: sticky; top: 0; background: #fff; }
+th:first-child { text-align: left; }
+.about { margin: 32px 0 48px; font-size: 16px; }
+
+.site-footer { padding: 24px 0; border-top: 1px solid var(--line); font-size: 14px; text-align: center; }
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 800px) {
+	.tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+	.tile { padding: 20px 10px; }
+	.tile dd { font-size: 26px; }
+	.card { padding: 24px 16px; }
+}
